@@ -1,0 +1,47 @@
+#pragma once
+
+// IP da maquina de desenvolvimento que roda o broker MQTT e a API Go.
+// Muda com frequencia (DHCP) - esse e o UNICO lugar a editar quando mudar.
+#define DEV_MACHINE_IP "192.168.0.10"
+
+#ifndef MQTT_HOST
+#define MQTT_HOST DEV_MACHINE_IP
+#endif
+// TLS listener. The broker certificate must list MQTT_HOST (IP or name):
+// rerun scripts/mqtt-dev-certs.sh in the API repo when the IP changes.
+#define MQTT_PORT 8883
+#define MQTT_TOPIC_PREFIX "ground-guard"
+
+// Development default: the API on this network, without TLS (integrity of
+// firmware updates comes from the signed manifest). A production build sets
+// an https:// URL from outside (see [env:production] in platformio.ini) and
+// refuses to compile with anything else.
+#ifndef API_BASE_URL
+#define API_BASE_URL "http://" DEV_MACHINE_IP ":8080"
+#endif
+
+#define FIRMWARE_VERSION "1.0.0"
+#define FIRMWARE_BUILD "1"
+
+#define PROVISIONING_DEVICE_NAME_PREFIX "ground_guard_"
+#define PROVISIONING_SERVICE_UUID "7b5e0001-4b37-4f0d-9c2e-8f6f7c0d1001"
+#define PROVISIONING_CHARACTERISTIC_UUID "7b5e0002-4b37-4f0d-9c2e-8f6f7c0d1001"
+
+// Quanto tempo o BLE de provisionamento fica aberto quando ha Wi-Fi salvo.
+// Ele NAO abre a cada conexao: so sem Wi-Fi configurado (ai fica aberto ate
+// configurar), por PAIRING_START do dono, apos 3 recusas de senha pelo
+// broker, ou se o Wi-Fi salvo ficar 10 minutos inacessivel.
+#define PAIRING_WINDOW_MS 120000UL
+
+// Failsafe: irrigacao ligada por mais tempo que isso e desligada pela
+// propria controladora, mesmo que o STOP nunca chegue.
+#define MAX_IRRIGATION_MS (6UL * 60UL * 60UL * 1000UL)
+
+// LilyGO T-Call SIM800 V1.3 onboard blue LED.
+// The red LED is the SIM800L network indicator and is modem-controlled.
+#define STATUS_LED_PIN 13
+#define STATUS_LED_ACTIVE_LEVEL HIGH
+
+// Onboard/user-installed irrigation feedback LED.
+#define IRRIGATION_LED_PIN 21
+#define IRRIGATION_LED_ACTIVE_LEVEL HIGH

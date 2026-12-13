@@ -1,0 +1,23 @@
+{
+  "a2d_0_c_b64": "QZBDzPYqADxhl9eXxnl0pQpYDbNIEabuJKJzFfm9RIZRcpyuCa/j7tcrUZONs3efILpIzFHUba+yOg==",
+  "a2d_0_plain": "{\"ssid\":\"Casa\",\"password\":\"senha-do-wifi\"}",
+  "app_nonce_b64": "AAECAwQFBgcICQoLDA0ODw==",
+  "app_private_hex": "a546e36bf0527c9d3b16154b82465edd62144c0ac1fc5a18506a2244ba449ac4",
+  "app_public_b64": "HJ/Yj0VgbZMqgMcYJK4VHRXXPnfeOOjgAIUuYU+ucBk=",
+  "d2a_0_c_b64": "aYUzlKkKYCkJ6hmilnuACdSWxzU3ZEpAbTncQJNw8c32C7M/7uew",
+  "d2a_0_plain": "{\"status\":\"connecting\"}",
+  "d2a_1_c_b64": "d6IEn17KZ1zjDshdtzl2eF/03Nt5+5UOG6HDh+6/CsU9Z4GvO+74XrZsGvMSR70qWWo4JLuUmx6vx1VKCiR/jGfjh1W+EOwpahd6L/CA/aXQMWVatum2/yIdpNHz9egR3NYcBbfKFyI2UGGcdS4hvEVcMexE1CswYvMaOoq3IB+HFq01ooc=",
+  "d2a_1_plain": "{\"status\":\"saved\",\"mqtt_password\":\"f3b1c9d27a5e48c0b6d1e2f3a4b5c6d7\",\"claim_token\":\"kT9xLm2Qw7Zr4Yb8Nc3Vd6Hs1Jf5Gp0A\"}",
+  "dev_nonce_b64": "8PHy8/T19vf4+fr7/P3+/w==",
+  "dev_private_hex": "4b66e9d4d1b4673c5ad22691957d6af5c11b6421e0ea01d42ca4169e7918ba0d",
+  "dev_public_b64": "/2P+V7+/Q/o/VjYosUmvcE09tiU2nEmYNlA0empx4A4=",
+  "device_mac_b64": "F5BJpG5MlAPjxuoDGUpfOrfQO1U4CSwPgM6HZHyee0E=",
+  "k_a2d_hex": "ff434957da36557b69c22e01b06ac194116375285a2854112959afb147a4aa2b",
+  "k_confirm_hex": "9f5367852f3c86ce963ebd1fec1521c125ae8c213c1721f27a004e29a214b6e8",
+  "k_d2a_hex": "0c15f5501c7acb2311292ba6cd75fbf79aa19f5e3af0aea6de4376d891cc17c7",
+  "label": "GG1:246F28F074DC:B4PC2PCLLJUXRB4WUW2MHUXB6A",
+  "pop_hex": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+  "pop_text": "B4PC2PCLLJUXRB4WUW2MHUXB6A",
+  "prk_hex": "3ba32741584fce02545f5d8991244f28d93f0a2e1781edfeb3230fed66477b60",
+  "shared_hex": "739311d35d8d3c41da4062c799a6c748808a31343facaaa7aa7e311908c1846e"
+}
