@@ -143,3 +143,23 @@ também publica `is_irrigating` com o valor atual.
 Os detalhes técnicos continuam disponíveis pela Serial em 115200 baud. Cada
 publicação MQTT informa no log o tópico, o payload, se foi retida e o
 resultado (`OK` ou `ERRO`). Senhas não são incluídas nesses logs.
+
+## Configuração local
+
+`include/config.h` e `include/mqtt_ca.h` não vão para o git, porque mudam de instalação para instalação:
+
+```sh
+cp include/config.h.example include/config.h   # ajuste DEV_MACHINE_IP
+# include/mqtt_ca.h é gerado pelo backend: make mqtt-certs
+```
+
+## Robustez
+
+- **Watchdog:** se o laço principal passar 60 s sem dar sinal de vida, o chip reinicia sozinho (`lib/watchdog`). Esse reinício conta como falha para o OTA, então um firmware novo que trava é desfeito automaticamente.
+- **Plataforma fixada** no `platformio.ini`, para a compilação ser reproduzível.
+- **Teste do protocolo de pareamento** no computador: `sh test/host/run.sh`. Na placa: comando serial `pairing-selftest`.
+
+## Produção
+
+Secure boot e criptografia do flash **não estão ativados**. O que isso expõe, o que cada um protege e o passo a passo para um lote de produção estão em [`docs/PRODUCTION_HARDENING.md`](docs/PRODUCTION_HARDENING.md). São operações irreversíveis: leia antes de mexer em qualquer placa.
+

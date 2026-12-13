@@ -4,6 +4,7 @@
 #include <WiFi.h>
 
 #include "status_led.h"
+#include "watchdog.h"
 
 namespace {
 constexpr unsigned long WIFI_RETRY_INTERVAL_MS = 10000;
@@ -97,6 +98,7 @@ bool WifiManager::tryCredentials(
             connectionStartedAt = 0;
             return true;
         }
+        Watchdog::feed();
         delay(100);
     }
     return false;

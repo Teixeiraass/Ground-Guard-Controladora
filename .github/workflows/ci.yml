@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and protocol test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      # The two per-installation headers are not in the repository. The
+      # build only needs them to exist: the example config and a throwaway
+      # CA generated for this run.
+      - name: Local configuration
+        run: |
+          cp include/config.h.example include/config.h
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+            -keyout /tmp/ca.key -out /tmp/ca.crt -days 1 -subj "/CN=ci"
+          {
+            echo '#pragma once'
+            echo 'static const char MQTT_CA_CERT[] = R"PEM('
+            cat /tmp/ca.crt
+            echo ')PEM";'
+          } > include/mqtt_ca.h
+
+      - name: Pairing protocol against the reference vectors
+        run: OPENSSL_PREFIX=/usr sh test/host/run.sh
+
+      - name: Development firmware
+        run: pio run
+
+      - name: Production firmware (HTTPS only)
+        run: GG_API_BASE_URL=https://api.example.com pio run -e production

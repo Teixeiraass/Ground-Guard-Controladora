@@ -7,6 +7,7 @@
 #include "provisioning.h"
 #include "status_led.h"
 #include "wifi_manager.h"
+#include "watchdog.h"
 
 StatusLed statusLed;
 WifiManager wifi;
@@ -30,6 +31,9 @@ void setup()
     wifi.begin();
     provisioning.begin();
     mqtt.begin();
+
+    // Last: setup itself (Wi-Fi, BLE stack) is allowed to take its time.
+    Watchdog::begin();
 }
 
 void loop()
@@ -38,5 +42,6 @@ void loop()
     provisioning.loop();
     mqtt.loop();
     statusLed.loop();
+    Watchdog::feed();
     delay(10);
 }

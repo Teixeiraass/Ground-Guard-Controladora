@@ -17,6 +17,7 @@
 #include "pairing_code.h"
 #include "status_led.h"
 #include "wifi_manager.h"
+#include "watchdog.h"
 
 extern WifiManager wifi;
 extern StatusLed statusLed;
@@ -476,6 +477,8 @@ void Provisioning::handlePayload(const String& payload)
         if (attempt > 0) {
             delay(1000);
         }
+        // Each attempt may block for the whole HTTP timeout.
+        Watchdog::feed();
         registered = ApiRegistration::registerController(deviceUID, deviceBLEName) == 200;
     }
     const String claimToken = registered ? ClaimToken::token() : "";

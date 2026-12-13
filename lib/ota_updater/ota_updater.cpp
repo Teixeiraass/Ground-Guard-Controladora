@@ -14,6 +14,7 @@
 #include "api_client.h"
 #include "config.h"
 #include "firmware_signing_key.h"
+#include "watchdog.h"
 
 namespace {
 constexpr const char* NVS_NAMESPACE = "ota";
@@ -422,6 +423,7 @@ void OtaUpdater::run(const String& expectedVersion, OtaReport report, OtaKeepAli
                 break;
             }
             keepAlive();
+            Watchdog::feed();
             delay(5);
             continue;
         }
@@ -439,6 +441,9 @@ void OtaUpdater::run(const String& expectedVersion, OtaReport report, OtaKeepAli
         remaining -= read;
         lastData = millis();
         keepAlive();
+        // Fed only while bytes arrive or the stall timer runs: a download
+        // that truly hangs still ends in STALL_TIMEOUT_MS, then a reset.
+        Watchdog::feed();
     }
     http.end();
 
